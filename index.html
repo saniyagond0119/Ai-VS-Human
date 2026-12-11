@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b16">
+
+    <title>JARVIS | Motion Arena</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        <span class="brand-icon">J</span>
+        JARVIS <small>ARENA</small>
+    </div>
+
+    <div class="system-status">
+        <i></i> SYSTEM ONLINE
+    </div>
+
+    <div class="round-info">
+        ROUND <b id="round">0 / 5</b>
+    </div>
+
+</header>
+
+
+<main class="arena">
+
+    <section class="heading">
+
+        <div class="eyebrow">THE ULTIMATE CHALLENGE</div>
+
+        <h1>
+            HUMAN <span>VS</span> ARTIFICIAL INTELLIGENCE
+        </h1>
+
+        <p>
+            One mind. One machine. One winner.
+        </p>
+
+    </section>
+
+
+    <section class="duel">
+
+        <!-- JARVIS PLAYER -->
+
+        <article class="fighter jarvis">
+
+            <div class="fighter-top">
+
+                <div>
+                    <span class="tag">PLAYER 01</span>
+
+                    <h2>JARVIS</h2>
+
+                    <p>ARTIFICIAL INTELLIGENCE</p>
+                </div>
+
+                <div class="online">
+                    <i></i> ONLINE
+                </div>
+
+            </div>
+
+
+            <!-- AI VISUAL -->
+
+            <div class="visual jarvis-visual">
+
+                <div class="orbit orbit-one"></div>
+
+                <div class="orbit orbit-two"></div>
+
+                <div class="core">
+
+                    <div class="core-eye">J</div>
+
+                </div>
+
+                <div class="scanline"></div>
+
+                <div class="ai-caption">
+                    NEURAL CORE ACTIVE
+                </div>
+
+            </div>
+
+
+            <div class="move-area">
+
+                <span>JARVIS MOVE</span>
+
+                <div class="move" id="aiMove">🤖</div>
+
+                <b id="aiMoveName">WAITING...</b>
+
+            </div>
+
+
+            <div class="score-area">
+
+                <span>JARVIS SCORE</span>
+
+                <strong id="aiScore">00</strong>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- CENTER BATTLE AREA -->
+
+        <section class="center-stage">
+
+            <div class="versus">VS</div>
+
+            <div class="countdown" id="countdown">
+
+                <span id="countText">READY</span>
+
+            </div>
+
+            <div class="battle-message" id="battleMessage">
+                READY FOR BATTLE?
+            </div>
+
+            <div class="versus-line"></div>
+
+            <div class="result">
+
+                <span id="resultIcon">⚡</span>
+
+                <h3 id="resultTitle">
+                    THE BATTLE AWAITS
+                </h3>
+
+                <p id="resultText">
+                    Press start to challenge JARVIS.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- HUMAN PLAYER -->
+
+        <article class="fighter human">
+
+            <div class="fighter-top">
+
+                <div>
+
+                    <span class="tag">PLAYER 02</span>
+
+                    <h2>YOU</h2>
+
+                    <p>HUMAN CHALLENGER</p>
+
+                </div>
+
+                <div class="online">
+                    <i></i> PLAYER
+                </div>
+
+            </div>
+
+
+            <!-- LIVE CAMERA -->
+
+            <div class="visual webcam-visual">
+
+                <video
+                    id="webcam"
+                    autoplay
+                    muted
+                    playsinline>
+                </video>
+
+                <canvas id="handCanvas"></canvas>
+
+                <div class="cam-placeholder" id="camPlaceholder">
+
+                    <div class="cam-symbol">◉</div>
+
+                    <h3>YOUR CAMERA</h3>
+
+                    <p>Camera preview will appear here</p>
+
+                </div>
+
+                <div class="camera-label">
+                    <i></i> LIVE WEBCAM
+                </div>
+
+                <div class="camera-corners"></div>
+
+            </div>
+
+
+            <div class="move-area">
+
+                <span>YOUR MOVE</span>
+
+                <div class="move" id="humanMove">👤</div>
+
+                <b id="humanMoveName">WAITING...</b>
+
+            </div>
+
+
+            <div class="score-area">
+
+                <span>YOUR SCORE</span>
+
+                <strong id="humanScore">00</strong>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+
+    <!-- VOICE PANEL -->
+
+    <section class="voice-bar">
+
+        <div class="voice-icon">◖</div>
+
+        <div class="voice-content">
+
+            <b>JARVIS VOICE SYSTEM</b>
+
+            <p id="voiceMessage">
+                Waiting for your command...
+            </p>
+
+        </div>
+
+        <label class="voice-toggle">
+
+            <input type="checkbox" id="voiceToggle" checked>
+
+            <span>VOICE ON</span>
+
+        </label>
+
+    </section>
+
+
+
+    <!-- GAME CONTROLS -->
+
+    <section class="controls">
+
+        <button class="start" id="startBtn">
+            ▶ START BATTLE
+        </button>
+
+        <button class="reset" id="resetBtn">
+            ↻ RESET GAME
+        </button>
+
+    </section>
+
+
+
+    <!-- GESTURE GUIDE -->
+
+    <section class="gesture-guide">
+
+        <span>✊ ROCK</span>
+
+        <span>✋ PAPER</span>
+
+        <span>✌ SCISSORS</span>
+
+        <span id="detection">CAMERA NOT READY</span>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    JARVIS ARENA
+
+    <span>•</span>
+
+    HUMAN VS AI
+
+    <span>•</span>
+
+    2026
+
+</footer>
+
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
